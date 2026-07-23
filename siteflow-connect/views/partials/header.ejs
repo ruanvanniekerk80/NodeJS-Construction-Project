@@ -1,0 +1,51 @@
+<%#
+  SiteFlow Connect - Part A
+  Site header and navigation.
+
+  Included on every page, directly after partials/head.ejs.
+
+  Reads `currentUser`, which is set by the attachUser middleware in
+  middleware/auth.js and exposed to every template via res.locals.
+  It is null when nobody is signed in, so the template can safely
+  check it with a simple if statement.
+
+  PART B: add your navigation links inside the signed-in branch below.
+%>
+<header class="site-header">
+  <div class="site-header__inner">
+
+    <%# Brand links to the dashboard when signed in, login page when not. %>
+    <a class="site-header__brand" href="<%= currentUser ? '/clients' : '/auth/login' %>">
+      <span></span>SiteFlow Connect
+    </a>
+
+    <nav class="site-header__nav">
+      <% if (currentUser) { %>
+
+        <%# ---- Signed in ---- %>
+        <a href="/clients">Clients</a>
+
+        <%# PART B: add your own nav links on the line above this comment. %>
+
+        <span class="site-header__user"><%= currentUser.email %></span>
+
+        <%#
+          Logout is a form, not a link.
+          A GET logout could be triggered by any page embedding an image
+          pointing at the URL, signing the user out without their intent.
+        %>
+        <form action="/auth/logout" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn--secondary btn--sm">Log out</button>
+        </form>
+
+      <% } else { %>
+
+        <%# ---- Signed out ---- %>
+        <a href="/auth/login">Sign in</a>
+        <a href="/auth/register">Create account</a>
+
+      <% } %>
+    </nav>
+
+  </div>
+</header>

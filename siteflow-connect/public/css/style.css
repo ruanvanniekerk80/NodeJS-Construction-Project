@@ -1,0 +1,489 @@
+/**
+ * SiteFlow Connect - Part A
+ * Global stylesheet.
+ *
+ * Design direction from specification Section 14: dark, modern, professional.
+ * All colours are declared once as CSS custom properties below, so the whole
+ * theme can be adjusted from a single place.
+ *
+ * PART B: import this same file in your views. Use the variables rather than
+ * hardcoded hex values so both halves of the app stay visually consistent.
+ */
+
+/* ==================================================================
+   DESIGN TOKENS
+   ================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-base: #0f1117;      /* main application background */
+  --bg-panel: #1a1d27;     /* cards, forms, panels */
+  --bg-panel-hover: #222634;
+  --border: #2a2f3d;
+
+  /* Accents */
+  --accent: #f5a623;       /* primary buttons, links, highlights */
+  --accent-hover: #ffb840;
+  --accent-soft: rgba(245, 166, 35, 0.12);
+  --steel: #3b82f6;        /* secondary actions, info states */
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+  --danger-hover: #f87171;
+
+  /* Text */
+  --text: #f3f4f6;         /* body copy on dark backgrounds */
+  --text-muted: #9ca3af;   /* supporting copy */
+
+  /* Layout */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --max-width: 1100px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ==================================================================
+   RESET
+   ================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* ==================================================================
+   LAYOUT
+   ================================================================== */
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+/* Narrow container used by the login and register forms */
+.container--narrow {
+  max-width: 420px;
+}
+
+/* ==================================================================
+   SITE HEADER
+   ================================================================== */
+
+.site-header {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+}
+
+.site-header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-header__brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+
+.site-header__brand:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+/* The amber square mark before the brand name */
+.site-header__brand span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-right: 9px;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.92rem;
+}
+
+.site-header__user {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* ==================================================================
+   TYPOGRAPHY
+   ================================================================== */
+
+.page-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 26px;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+/* ==================================================================
+   PANELS AND CARDS
+   ================================================================== */
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+/* ==================================================================
+   FORMS
+   ================================================================== */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.97rem;
+  padding: 11px 13px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Small helper text under an input */
+.form-hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Two inputs side by side on wide screens, stacked on narrow ones */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ==================================================================
+   BUTTONS
+   ================================================================== */
+
+.btn {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #1a1200;
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+  color: #1a1200;
+}
+
+.btn--secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn--secondary:hover {
+  background: var(--bg-panel-hover);
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.btn--danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn--danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn--full {
+  display: block;
+  width: 100%;
+}
+
+.btn--sm {
+  font-size: 0.84rem;
+  padding: 7px 13px;
+}
+
+/* Groups a row of buttons with consistent spacing */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* ==================================================================
+   ALERTS
+   ================================================================== */
+
+.alert {
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  padding: 12px 15px;
+}
+
+.alert--error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.alert--success {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #86efac;
+}
+
+/* ==================================================================
+   CLIENT DIRECTORY TABLE
+   ================================================================== */
+
+/* Wrapper allows the table to scroll sideways on tablet screens
+   rather than breaking the page layout. */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+.table th {
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  padding: 13px 16px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.table td {
+  border-bottom: 1px solid var(--border);
+  font-size: 0.93rem;
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-panel-hover);
+}
+
+.table__company {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.table__muted {
+  color: var(--text-muted);
+  font-size: 0.87rem;
+}
+
+/* ==================================================================
+   EMPTY STATE
+   ================================================================== */
+
+.empty-state {
+  background: var(--bg-panel);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 56px 26px;
+  text-align: center;
+}
+
+.empty-state__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.empty-state__text {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 22px;
+}
+
+/* ==================================================================
+   SITE NOTES (client detail page)
+   ================================================================== */
+
+.note-list {
+  list-style: none;
+  margin-top: 14px;
+}
+
+.note-list__item {
+  background: var(--bg-base);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+}
+
+/* Key/value pairs on the client profile */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.detail-value {
+  font-size: 0.97rem;
+}
+
+.section-heading {
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  margin-top: 28px;
+  padding-top: 22px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ==================================================================
+   RESPONSIVE - tablet and below
+   Non-functional requirement: must be operable on tablet screens.
+   ================================================================== */
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 22px 16px 48px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

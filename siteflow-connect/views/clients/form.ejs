@@ -1,0 +1,156 @@
+<%#
+  SiteFlow Connect - Part A
+  Client create / edit form.
+
+  A SINGLE template serves both operations. The isEdit flag decides which
+  URL the form posts to and what the heading and button say. Keeping one
+  template means the two forms can never drift out of sync.
+
+  Rendered by:
+    clientController.getNewClientForm   (isEdit false)
+    clientController.getEditClientForm  (isEdit true)
+    and re-rendered by createClient / updateClient when validation fails.
+
+  Variables expected from the controller:
+    title   - page title string
+    error   - error message string, or null
+    client  - the client object, or {} when creating a new one
+    isEdit  - boolean, true when editing an existing record
+%>
+<%- include('../partials/head', { title: title }) %>
+<%- include('../partials/header') %>
+
+<main class="container container--narrow">
+
+  <h1 class="page-title"><%= isEdit ? 'Edit client' : 'New client' %></h1>
+  <p class="page-subtitle">
+    <%= isEdit
+        ? 'Update this client\'s contact details.'
+        : 'Add a new company to the client directory.' %>
+  </p>
+
+  <div class="panel">
+
+    <% if (error) { %>
+      <div class="alert alert--error"><%= error %></div>
+    <% } %>
+
+    <%#
+      The action URL switches based on isEdit.
+      Create posts to the collection; edit posts to that record's
+      update endpoint. See routes/clientRoutes.js for why update is a
+      POST rather than a PUT.
+    %>
+    <form action="<%= isEdit ? '/clients/' + client._id + '/update' : '/clients' %>"
+          method="POST">
+
+      <div class="form-group">
+        <label class="form-label" for="companyName">Company name</label>
+        <input
+          class="form-input"
+          type="text"
+          id="companyName"
+          name="companyName"
+          value="<%= client.companyName || '' %>"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contactPerson">Contact person</label>
+        <input
+          class="form-input"
+          type="text"
+          id="contactPerson"
+          name="contactPerson"
+          value="<%= client.contactPerson || '' %>"
+          required
+        >
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input
+            class="form-input"
+            type="email"
+            id="email"
+            name="email"
+            value="<%= client.email || '' %>"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone number</label>
+          <input
+            class="form-input"
+            type="text"
+            id="phone"
+            name="phone"
+            value="<%= client.phone || '' %>"
+            required
+          >
+          <%#
+            type="text" rather than type="tel" or type="number".
+            Numbers strip the leading '+' and any spaces from a format
+            like "+27 82 555 0134", so the value is stored as text.
+          %>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="physicalAddress">Physical address</label>
+        <input
+          class="form-input"
+          type="text"
+          id="physicalAddress"
+          name="physicalAddress"
+          value="<%= client.physicalAddress || '' %>"
+        >
+        <span class="form-hint">Optional - site or business address.</span>
+      </div>
+
+      <% if (!isEdit) { %>
+        <%#
+          The initial site note appears ONLY on the create form.
+
+          FR-10 requires notes to append rather than overwrite, so the edit
+          form deliberately omits this field. Notes are added afterwards
+          from the client detail page, which posts to /clients/:id/notes.
+        %>
+        <div class="form-group">
+          <label class="form-label" for="siteNotes">First site note</label>
+          <textarea
+            class="form-textarea"
+            id="siteNotes"
+            name="siteNotes"
+            placeholder="e.g. Access via rear entrance only"
+          ></textarea>
+          <span class="form-hint">
+            Optional - further notes can be added from the client profile.
+          </span>
+        </div>
+      <% } %>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn--primary">
+          <%= isEdit ? 'Save changes' : 'Create client' %>
+        </button>
+
+        <%#
+          Cancel returns to the client's profile when editing, or to the
+          directory when creating, since a new client has no profile yet.
+        %>
+        <a href="<%= isEdit ? '/clients/' + client._id : '/clients' %>"
+           class="btn btn--secondary">Cancel</a>
+      </div>
+
+    </form>
+
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

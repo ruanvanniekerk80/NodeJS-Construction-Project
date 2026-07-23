@@ -1,0 +1,31 @@
+{
+  "name": "siteflow-connect",
+  "version": "1.0.0",
+  "description": "SiteFlow Connect Part A - Authentication, Client Directory Hub, and Client CRUD operations for a construction workflow management platform.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "construction",
+    "client-management",
+    "express",
+    "mongodb"
+  ],
+  "author": "Arno",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.0.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

@@ -1,0 +1,73 @@
+<%#
+  SiteFlow Connect - Part A
+  Sign-in page.
+
+  Rendered by authController.getLogin and re-rendered by postLogin when
+  credentials fail.
+
+  Variables expected from the controller:
+    title     - page title string
+    error     - error message string, or null
+    formData  - object holding previously submitted values, so the user
+                does not have to retype their email after a failed attempt
+%>
+<%- include('../partials/head', { title: title }) %>
+<%- include('../partials/header') %>
+
+<main class="container container--narrow">
+
+  <h1 class="page-title">Sign in</h1>
+  <p class="page-subtitle">Access the SiteFlow Connect client directory.</p>
+
+  <div class="panel">
+
+    <%#
+      Error banner.
+      The same vague message is shown for a wrong password and an unknown
+      email, so the form cannot be used to discover which emails have accounts.
+    %>
+    <% if (error) { %>
+      <div class="alert alert--error"><%= error %></div>
+    <% } %>
+
+    <form action="/auth/login" method="POST">
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input
+          class="form-input"
+          type="email"
+          id="email"
+          name="email"
+          value="<%= formData.email || '' %>"
+          required
+          autocomplete="email"
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input
+          class="form-input"
+          type="password"
+          id="password"
+          name="password"
+          required
+          autocomplete="current-password"
+        >
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full">Sign in</button>
+
+    </form>
+
+    <p class="form-hint" style="margin-top:18px; text-align:center;">
+      No account yet? <a href="/auth/register">Create one</a>
+    </p>
+
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

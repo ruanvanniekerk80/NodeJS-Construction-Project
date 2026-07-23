@@ -1,0 +1,98 @@
+<%#
+  SiteFlow Connect - Part A
+  Client Directory Hub - the primary dashboard.
+
+  Rendered by clientController.getAllClients.
+
+  Variables expected from the controller:
+    title    - page title string
+    clients  - array of client objects from MongoDB (may be empty)
+
+  FR-05: displays all clients, fetched live from MongoDB.
+%>
+<%- include('../partials/head', { title: title }) %>
+<%- include('../partials/header') %>
+
+<main class="container">
+
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Client Directory</h1>
+      <p class="page-subtitle">
+        <%# Pluralise the count so it reads correctly with one record. %>
+        <%= clients.length %> client<%= clients.length === 1 ? '' : 's' %> on record
+      </p>
+    </div>
+
+    <a href="/clients/new" class="btn btn--primary">+ New client</a>
+  </div>
+
+  <% if (clients.length === 0) { %>
+
+    <%#
+      Empty state.
+      Shown on a fresh install before any client has been added, so the
+      dashboard never appears broken or blank.
+    %>
+    <div class="empty-state">
+      <p class="empty-state__title">No clients yet</p>
+      <p class="empty-state__text">
+        Add your first client to start building the directory.
+      </p>
+      <a href="/clients/new" class="btn btn--primary">+ New client</a>
+    </div>
+
+  <% } else { %>
+
+    <%#
+      The wrapper allows the table to scroll sideways on tablet screens
+      instead of breaking the page layout.
+    %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% clients.forEach(function (client) { %>
+            <tr>
+              <td>
+                <%#
+                  Company name links to the full profile.
+                  All values here are output with the escaping output tag,
+                  so any HTML characters in user input are escaped rather
+                  than rendered. This prevents a stored cross-site
+                  scripting attack.
+                %>
+                <a class="table__company" href="/clients/<%= client._id %>">
+                  <%= client.companyName %>
+                </a>
+              </td>
+              <td><%= client.contactPerson %></td>
+              <td class="table__muted"><%= client.email %></td>
+              <td class="table__muted"><%= client.phone %></td>
+              <td class="table__muted">
+                <%= client.siteNotes.length %>
+              </td>
+              <td>
+                <a href="/clients/<%= client._id %>/edit"
+                   class="btn btn--secondary btn--sm">Edit</a>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+
+  <% } %>
+
+</main>
+
+<%- include('../partials/footer') %>

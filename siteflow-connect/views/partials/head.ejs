@@ -1,0 +1,29 @@
+<%#
+  SiteFlow Connect - Part A
+  Document head partial.
+
+  Included at the top of every page. Opens the html and body tags, which are
+  closed by partials/footer.ejs.
+
+  Expects a `title` variable, passed in by the controller's render call.
+
+  PART B: include this at the top of your views using the standard EJS
+  include syntax, passing a title. See views/auth/login.ejs line 14 for a
+  working example to copy.
+
+  NOTE: never place an EJS tag inside an EJS comment. The parser cannot
+  nest tags and will fail to compile the whole file.
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <%# Falls back to a default if a controller forgets to pass a title. %>
+  <title><%= typeof title !== 'undefined' ? title : 'SiteFlow Connect' %> | SiteFlow Connect</title>
+
+  <%# Served from /public by the express.static middleware in index.js. %>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>

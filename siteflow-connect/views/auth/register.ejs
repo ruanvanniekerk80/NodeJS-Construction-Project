@@ -1,0 +1,88 @@
+<%#
+  SiteFlow Connect - Part A
+  Account registration page.
+
+  Rendered by authController.getRegister and re-rendered by postRegister
+  when validation fails.
+
+  Variables expected from the controller:
+    title     - page title string
+    error     - error message string, or null
+    formData  - previously submitted values, so the email survives a failed
+                submission. The password is deliberately NOT echoed back.
+%>
+<%- include('../partials/head', { title: title }) %>
+<%- include('../partials/header') %>
+
+<main class="container container--narrow">
+
+  <h1 class="page-title">Create account</h1>
+  <p class="page-subtitle">Register a staff account to manage client records.</p>
+
+  <div class="panel">
+
+    <% if (error) { %>
+      <div class="alert alert--error"><%= error %></div>
+    <% } %>
+
+    <form action="/auth/register" method="POST">
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input
+          class="form-input"
+          type="email"
+          id="email"
+          name="email"
+          value="<%= formData.email || '' %>"
+          required
+          autocomplete="email"
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input
+          class="form-input"
+          type="password"
+          id="password"
+          name="password"
+          required
+          minlength="8"
+          autocomplete="new-password"
+        >
+        <%#
+          This minlength attribute is a convenience only. The real check
+          happens server-side in authController.postRegister, because any
+          browser-side rule can be bypassed by posting directly.
+        %>
+        <span class="form-hint">Minimum 8 characters.</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Confirm password</label>
+        <input
+          class="form-input"
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          required
+          minlength="8"
+          autocomplete="new-password"
+        >
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full">Create account</button>
+
+    </form>
+
+    <p class="form-hint" style="margin-top:18px; text-align:center;">
+      Already registered? <a href="/auth/login">Sign in</a>
+    </p>
+
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

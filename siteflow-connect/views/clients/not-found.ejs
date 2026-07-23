@@ -1,0 +1,29 @@
+<%#
+  SiteFlow Connect - Part A
+  Client not found page.
+
+  Rendered with a 404 status by clientController whenever a requested
+  client ID does not exist, or is not a valid MongoDB ObjectId.
+
+  Satisfies the 404 row in the error handling table, specification
+  Section 12: "Client not found".
+
+  Variables expected from the controller:
+    title - page title string
+%>
+<%- include('../partials/head', { title: title }) %>
+<%- include('../partials/header') %>
+
+<main class="container container--narrow">
+
+  <div class="empty-state">
+    <p class="empty-state__title">Client not found</p>
+    <p class="empty-state__text">
+      This client record does not exist, or has been deleted.
+    </p>
+    <a href="/clients" class="btn btn--primary">Back to directory</a>
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>
