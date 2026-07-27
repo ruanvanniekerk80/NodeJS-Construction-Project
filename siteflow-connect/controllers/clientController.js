@@ -56,9 +56,8 @@ exports.getNewClientForm = (req, res) => {
   res.render('clients/form', {
     title: 'New Client',
     error: null,
-    // An empty object so the shared form template can render blank fields.
-    client: {},
-    // Tells the template whether to POST (create) or PUT (update).
+    // Renamed from 'client' to 'clientData' to avoid EJS internal option collisions
+    clientData: {},
     isEdit: false,
   });
 };
@@ -82,7 +81,7 @@ exports.createClient = async (req, res, next) => {
       return res.status(400).render('clients/form', {
         title: 'New Client',
         error: validationError,
-        client: req.body, // re-fill the form so nothing is retyped
+        clientData: req.body, // re-fill the form so nothing is retyped
         isEdit: false,
       });
     }
@@ -95,7 +94,7 @@ exports.createClient = async (req, res, next) => {
       return res.status(409).render('clients/form', {
         title: 'New Client',
         error: 'A client with this email address already exists.',
-        client: req.body,
+        clientData: req.body,
         isEdit: false,
       });
     }
@@ -118,7 +117,7 @@ exports.createClient = async (req, res, next) => {
       return res.status(400).render('clients/form', {
         title: 'New Client',
         error: firstMessage,
-        client: req.body,
+        clientData: req.body,
         isEdit: false,
       });
     }
@@ -152,7 +151,7 @@ exports.getClientById = async (req, res, next) => {
 
     res.render('clients/detail', {
       title: client.companyName,
-      client,
+      clientData: client, // FIXED: Renamed to clientData to prevent EJS error
     });
   } catch (error) {
     next(error);
@@ -182,7 +181,7 @@ exports.getEditClientForm = async (req, res, next) => {
     res.render('clients/form', {
       title: 'Edit Client',
       error: null,
-      client,
+      clientData: client,
       isEdit: true,
     });
   } catch (error) {
@@ -217,9 +216,7 @@ exports.updateClient = async (req, res, next) => {
       return res.status(400).render('clients/form', {
         title: 'Edit Client',
         error: validationError,
-        // Merge the submitted values with the id so the form can post back
-        // to the correct URL after a failed attempt.
-        client: { ...req.body, _id: req.params.id },
+        clientData: { ...req.body, _id: req.params.id },
         isEdit: true,
       });
     }
@@ -235,7 +232,7 @@ exports.updateClient = async (req, res, next) => {
       return res.status(409).render('clients/form', {
         title: 'Edit Client',
         error: 'Another client already uses this email address.',
-        client: { ...req.body, _id: req.params.id },
+        clientData: { ...req.body, _id: req.params.id },
         isEdit: true,
       });
     }
@@ -250,10 +247,7 @@ exports.updateClient = async (req, res, next) => {
         physicalAddress: physicalAddress ? physicalAddress.trim() : '',
       },
       {
-        // Return the updated document rather than the pre-update one.
         new: true,
-        // Re-run schema validators on the update. Without this flag,
-        // Mongoose skips validation entirely on findByIdAndUpdate.
         runValidators: true,
       }
     );
@@ -271,7 +265,7 @@ exports.updateClient = async (req, res, next) => {
       return res.status(400).render('clients/form', {
         title: 'Edit Client',
         error: firstMessage,
-        client: { ...req.body, _id: req.params.id },
+        clientData: { ...req.body, _id: req.params.id },
         isEdit: true,
       });
     }
@@ -284,9 +278,6 @@ exports.updateClient = async (req, res, next) => {
  * Appends a new site note to the client's history.
  *
  * FR-10: notes must append, never overwrite.
- *
- * $push adds to the end of the siteNotes array without touching the
- * existing entries. Assigning the array directly would replace it.
  */
 exports.addSiteNote = async (req, res, next) => {
   const { note } = req.body;
@@ -298,7 +289,6 @@ exports.addSiteNote = async (req, res, next) => {
       });
     }
 
-    // Ignore empty submissions rather than storing blank notes.
     if (!note || !note.trim()) {
       return res.redirect(`/clients/${req.params.id}`);
     }
@@ -318,14 +308,6 @@ exports.addSiteNote = async (req, res, next) => {
  * Permanently removes a client record.
  *
  * FR-09: delete a client record.
- *
- * Deliberately POST rather than GET or DELETE:
- *  - GET would let any page trigger a deletion by embedding the URL
- *  - HTML forms cannot natively send DELETE without extra middleware
- *
- * PART B NOTE: once Projects exist, deleting a client will orphan every
- * project that references it. A cascade delete or a guard preventing
- * deletion of clients with active projects will be needed then.
  */
 exports.deleteClient = async (req, res, next) => {
   try {
@@ -345,12 +327,6 @@ exports.deleteClient = async (req, res, next) => {
 
 /**
  * Shared validation helper for create and update.
- *
- * Kept in one place so both paths enforce identical rules - if the
- * requirements change, there is only one function to edit.
- *
- * @param {object} body - the submitted req.body
- * @returns {string|null} an error message, or null if the input is valid
  */
 function validateClientInput(body) {
   const { companyName, contactPerson, email, phone } = body;
@@ -367,7 +343,6 @@ function validateClientInput(body) {
     return 'Email address is required.';
   }
 
-  // Same permissive pattern used in the schema - catches typos, not edge cases.
   if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
     return 'Please provide a valid email address.';
   }

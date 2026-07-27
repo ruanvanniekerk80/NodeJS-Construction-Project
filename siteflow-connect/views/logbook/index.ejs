@@ -1,0 +1,82 @@
+<%- include('../partials/head', { title: title }) %>
+  <%- include('../partials/header') %>
+
+    <main class="container">
+      <div class="page-head">
+        <div>
+          <p class="breadcrumbs">
+            <a href="/clients/<%= clientData._id %>/projects">&larr; Back to Client Projects</a>
+          </p>
+          <h1 class="page-title">
+            <%= projectData.projectName %> — Site Logbook
+          </h1>
+          <p class="page-subtitle">Total Site Hours Logged: <strong>
+              <%= totalHours %> hrs
+            </strong></p>
+        </div>
+
+        <div class="btn-row">
+          <a href="/clients/<%= clientData._id %>/projects/<%= projectData._id %>/logbook/new" class="btn btn--primary">
+            + Log Daily Attendance
+          </a>
+        </div>
+      </div>
+
+      <% if (logEntries.length===0) { %>
+        <div class="panel text-center">
+          <p>No site logs or attendance recorded yet for this project.</p>
+          <a href="/clients/<%= clientData._id %>/projects/<%= projectData._id %>/logbook/new"
+            class="btn btn--secondary">
+            Add First Log Entry
+          </a>
+        </div>
+        <% } else { %>
+          <div class="panel table-responsive">
+            <table class="data-table" style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr style="border-bottom: 2px solid rgba(255, 255, 255, 0.1);">
+                  <th style="padding: 0.75rem; text-align: left;">Date</th>
+                  <th style="padding: 0.75rem; text-align: left;">Worker / Contractor</th>
+                  <th style="padding: 0.75rem; text-align: left;">Role / Trade</th>
+                  <th style="padding: 0.75rem; text-align: left;">Hours</th>
+                  <th style="padding: 0.75rem; text-align: left;">Shift Notes</th>
+                  <th style="padding: 0.75rem; text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% logEntries.forEach(log=> { %>
+                  <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                    <td style="padding: 0.75rem;">
+                      <%= new Date(log.date).toLocaleDateString() %>
+                    </td>
+                    <td style="padding: 0.75rem;"><strong>
+                        <%= log.workerName %>
+                      </strong></td>
+                    <td style="padding: 0.75rem;">
+                      <%= log.role %>
+                    </td>
+                    <td style="padding: 0.75rem;">
+                      <%= log.hoursWorked %> hrs
+                    </td>
+                    <td style="padding: 0.75rem; color: #a0a0a0;">
+                      <%= log.shiftNotes || '—' %>
+                    </td>
+                    <td style="padding: 0.75rem; text-align: right;">
+                      <form
+                        action="/clients/<%= clientData._id %>/projects/<%= projectData._id %>/logbook/<%= log._id %>/delete"
+                        method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn--danger btn--sm"
+                          onclick="return confirm('Delete this log entry?');">
+                          Remove
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                  <% }) %>
+              </tbody>
+            </table>
+          </div>
+          <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>

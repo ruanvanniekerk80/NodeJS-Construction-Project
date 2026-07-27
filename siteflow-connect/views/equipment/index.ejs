@@ -1,0 +1,65 @@
+<%- include('../partials/head', { title: title }) %>
+<%- include('../partials/header') %>
+
+<main class="container">
+  <div class="page-header flex-between">
+    <div>
+      <p class="breadcrumbs">
+        <a href="/clients/<%= clientData._id %>/projects">&larr; Back to Client Projects</a>
+      </p>
+      <h1 class="page-title"><%= projectData.projectName %> — Allocated Equipment</h1>
+      <p class="page-subtitle">Site Address: <%= projectData.siteAddress %></p>
+    </div>
+    <a href="/clients/<%= clientData._id %>/projects/<%= projectData._id %>/equipment/new" class="btn btn--primary">
+      + Allocate Equipment
+    </a>
+  </div>
+
+  <% if (equipmentList.length === 0) { %>
+    <div class="panel text-center">
+      <p>No equipment currently allocated to this site.</p>
+      <a href="/clients/<%= clientData._id %>/projects/<%= projectData._id %>/equipment/new" class="btn btn--secondary">
+        Allocate First Item
+      </a>
+    </div>
+  <% } else { %>
+    <div class="panel table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Asset Tag</th>
+            <th>Item Description</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Assigned Date</th>
+            <th class="text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% equipmentList.forEach(item => { %>
+            <tr>
+              <td><strong><%= item.assetTag %></strong></td>
+              <td><%= item.name %></td>
+              <td><%= item.category %></td>
+              <td>
+                <span class="badge <%= item.status === 'Deployed' ? 'badge--success' : 'badge--warning' %>">
+                  <%= item.status %>
+                </span>
+              </td>
+              <td><%= new Date(item.assignedDate).toLocaleDateString() %></td>
+              <td class="text-right">
+                <form action="/clients/<%= clientData._id %>/projects/<%= projectData._id %>/equipment/<%= item._id %>/delete" method="POST" class="inline-form">
+                  <button type="submit" class="btn btn--danger btn--sm" onclick="return confirm('Release/Remove this equipment from site?');">
+                    Release
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>
