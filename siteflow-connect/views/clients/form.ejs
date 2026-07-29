@@ -1,83 +1,147 @@
+<%#
+  SiteFlow Connect
+  Client create / edit form.
+
+  A SINGLE template serves both operations. The isEdit flag decides which
+  URL the form posts to and what the heading and button say.
+
+  Variables expected from the controller:
+    title       - page title string
+    error       - error message string, or null
+    clientData  - the client object, or {} when creating a new one
+    isEdit      - boolean, true when editing an existing record
+
+  NAMING: the data variable is `clientData` (agreed with Ruan for Part B
+  consistency). Do not rename to `client`.
+%>
 <%- include('../partials/head', { title: title }) %>
-  <%- include('../partials/header') %>
+<%- include('../partials/header') %>
 
-    <main class="container container--narrow">
+<main class="container container--narrow">
 
-      <h1 class="page-title">
-        <%= isEdit ? 'Edit client' : 'New client' %>
-      </h1>
-      <p class="page-subtitle">
-        <%= isEdit ? "Update this client's contact details." : 'Add a new company to the client directory.' %>
-      </p>
+  <h1 class="page-title"><%= isEdit ? 'Edit client' : 'New client' %></h1>
+  <p class="page-subtitle">
+    <%= isEdit
+        ? 'Update this client\'s contact details.'
+        : 'Add a new company to the client directory.' %>
+  </p>
 
-      <div class="panel">
+  <div class="panel">
 
-        <% if (error) { %>
-          <div class="alert alert--error">
-            <%= error %>
-          </div>
-          <% } %>
+    <% if (error) { %>
+      <div class="alert alert--error"><%= error %></div>
+    <% } %>
 
-            <form action="<%= isEdit ? '/clients/' + (clientData._id || '') + '/update' : '/clients' %>" method="POST">
+    <form action="<%= isEdit ? '/clients/' + clientData._id + '/update' : '/clients' %>"
+          method="POST">
 
-              <div class="form-group">
-                <label class="form-label" for="companyName">Company name</label>
-                <input class="form-input" type="text" id="companyName" name="companyName"
-                  value="<%= clientData.companyName || '' %>" required autofocus>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contactPerson">Contact person</label>
-                <input class="form-input" type="text" id="contactPerson" name="contactPerson"
-                  value="<%= clientData.contactPerson || '' %>" required>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="email">Email address</label>
-                  <input class="form-input" type="email" id="email" name="email" value="<%= clientData.email || '' %>"
-                    required>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="phone">Phone number</label>
-                  <input class="form-input" type="text" id="phone" name="phone" value="<%= clientData.phone || '' %>"
-                    required>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="physicalAddress">Physical address</label>
-                <input class="form-input" type="text" id="physicalAddress" name="physicalAddress"
-                  value="<%= clientData.physicalAddress || '' %>">
-                <span class="form-hint">Optional - site or business address.</span>
-              </div>
-
-              <% if (!isEdit) { %>
-                <div class="form-group">
-                  <label class="form-label" for="siteNotes">First site note</label>
-                  <textarea class="form-textarea" id="siteNotes" name="siteNotes"
-                    placeholder="e.g. Access via rear entrance only"></textarea>
-                  <span class="form-hint">
-                    Optional - further notes can be added from the client profile.
-                  </span>
-                </div>
-                <% } %>
-
-                  <div class="btn-row">
-                    <button type="submit" class="btn btn--primary">
-                      <%= isEdit ? 'Save changes' : 'Create client' %>
-                    </button>
-
-                    <a href="<%= isEdit ? '/clients/' + clientData._id : '/clients' %>" class="btn btn--secondary">
-                      Cancel
-                    </a>
-                  </div>
-
-            </form>
-
+      <div class="form-group">
+        <label class="form-label" for="companyName">Company name</label>
+        <input
+          class="form-input"
+          type="text"
+          id="companyName"
+          name="companyName"
+          value="<%= clientData.companyName || '' %>"
+          placeholder="Meridian Builders"
+          required
+          autofocus
+        >
       </div>
 
-    </main>
+      <div class="form-group">
+        <label class="form-label" for="contactPerson">Contact person</label>
+        <input
+          class="form-input"
+          type="text"
+          id="contactPerson"
+          name="contactPerson"
+          value="<%= clientData.contactPerson || '' %>"
+          placeholder="J. van der Merwe"
+          required
+        >
+      </div>
 
-    <%- include('../partials/footer') %>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input
+            class="form-input"
+            type="email"
+            id="email"
+            name="email"
+            value="<%= clientData.email || '' %>"
+            placeholder="contact@company.co.za"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone number</label>
+          <input
+            class="form-input"
+            type="text"
+            id="phone"
+            name="phone"
+            value="<%= clientData.phone || '' %>"
+            placeholder="+27 82 555 0134"
+            required
+          >
+          <%#
+            type="text" rather than type="tel" or type="number".
+            Numbers strip the leading '+' and spaces from a format like
+            "+27 82 555 0134", so the value is stored as text.
+          %>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="physicalAddress">Physical address</label>
+        <input
+          class="form-input"
+          type="text"
+          id="physicalAddress"
+          name="physicalAddress"
+          value="<%= clientData.physicalAddress || '' %>"
+          placeholder="14 Quarry Road, Midrand"
+        >
+        <span class="form-hint">Optional - site or business address.</span>
+      </div>
+
+      <% if (!isEdit) { %>
+        <%#
+          The initial site note appears ONLY on the create form.
+          FR-10 requires notes to append rather than overwrite, so the edit
+          form omits this field. Notes are added afterwards from the client
+          detail page, which posts to /clients/:id/notes.
+        %>
+        <div class="form-group">
+          <label class="form-label" for="siteNotes">First site note</label>
+          <textarea
+            class="form-textarea"
+            id="siteNotes"
+            name="siteNotes"
+            placeholder="Access via rear entrance only"
+          ></textarea>
+          <span class="form-hint">
+            Optional - further notes can be added from the client profile.
+          </span>
+        </div>
+      <% } %>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn--primary">
+          <%= isEdit ? 'Save changes' : 'Create client' %>
+        </button>
+
+        <a href="<%= isEdit ? '/clients/' + clientData._id : '/clients' %>"
+           class="btn btn--secondary">Cancel</a>
+      </div>
+
+    </form>
+
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

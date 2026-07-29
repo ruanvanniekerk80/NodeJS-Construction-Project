@@ -1,5 +1,5 @@
 <%#
-  SiteFlow Connect - Part A
+  SiteFlow Connect
   Client Directory Hub - the primary dashboard.
 
   Rendered by clientController.getAllClients.
@@ -17,7 +17,7 @@
 
   <div class="page-head">
     <div>
-      <h1 class="page-title">Client Directory</h1>
+      <h1 class="page-title">Client directory</h1>
       <p class="page-subtitle">
         <%# Pluralise the count so it reads correctly with one record. %>
         <%= clients.length %> client<%= clients.length === 1 ? '' : 's' %> on record
@@ -45,6 +45,42 @@
   <% } else { %>
 
     <%#
+      Stat cards.
+      A quick-glance summary row that fills the top of the dashboard so it
+      feels populated rather than empty. All figures are derived from the
+      clients array already loaded - no extra database queries.
+    %>
+    <%
+      // Count how many clients have at least one site note.
+      const withNotes = clients.filter(function (c) {
+        return c.siteNotes && c.siteNotes.length > 0;
+      }).length;
+
+      // Count clients added in the current calendar month.
+      const now = new Date();
+      const addedThisMonth = clients.filter(function (c) {
+        const created = new Date(c.createdAt);
+        return created.getMonth() === now.getMonth()
+            && created.getFullYear() === now.getFullYear();
+      }).length;
+    %>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-card__label">Total clients</div>
+        <div class="stat-card__value"><%= clients.length %></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">With site notes</div>
+        <div class="stat-card__value"><%= withNotes %></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Added this month</div>
+        <div class="stat-card__value"><%= addedThisMonth %></div>
+      </div>
+    </div>
+
+    <%#
       The wrapper allows the table to scroll sideways on tablet screens
       instead of breaking the page layout.
     %>
@@ -66,10 +102,9 @@
               <td>
                 <%#
                   Company name links to the full profile.
-                  All values here are output with the escaping output tag,
-                  so any HTML characters in user input are escaped rather
-                  than rendered. This prevents a stored cross-site
-                  scripting attack.
+                  All values here use the escaping output tag, so any HTML
+                  characters in user input are escaped rather than rendered.
+                  This prevents a stored cross-site scripting attack.
                 %>
                 <a class="table__company" href="/clients/<%= client._id %>">
                   <%= client.companyName %>
@@ -78,8 +113,8 @@
               <td><%= client.contactPerson %></td>
               <td class="table__muted"><%= client.email %></td>
               <td class="table__muted"><%= client.phone %></td>
-              <td class="table__muted">
-                <%= client.siteNotes.length %>
+              <td>
+                <span class="pill"><%= client.siteNotes.length %></span>
               </td>
               <td>
                 <a href="/clients/<%= client._id %>/edit"

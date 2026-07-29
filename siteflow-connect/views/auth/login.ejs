@@ -1,5 +1,5 @@
 <%#
-  SiteFlow Connect - Part A
+  SiteFlow Connect
   Sign-in page.
 
   Rendered by authController.getLogin and re-rendered by postLogin when
@@ -8,8 +8,8 @@
   Variables expected from the controller:
     title     - page title string
     error     - error message string, or null
-    formData  - object holding previously submitted values, so the user
-                does not have to retype their email after a failed attempt
+    formData  - previously submitted values, so the email survives a
+                failed attempt
 %>
 <%- include('../partials/head', { title: title }) %>
 <%- include('../partials/header') %>
@@ -22,9 +22,9 @@
   <div class="panel">
 
     <%#
-      Error banner.
-      The same vague message is shown for a wrong password and an unknown
-      email, so the form cannot be used to discover which emails have accounts.
+      Error banner. The same vague message covers a wrong password and an
+      unknown email, so the form cannot be used to discover which emails
+      have accounts.
     %>
     <% if (error) { %>
       <div class="alert alert--error"><%= error %></div>
@@ -40,6 +40,7 @@
           id="email"
           name="email"
           value="<%= formData.email || '' %>"
+          placeholder="you@company.co.za"
           required
           autocomplete="email"
           autofocus

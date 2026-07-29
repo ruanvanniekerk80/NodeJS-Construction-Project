@@ -1,22 +1,39 @@
 <%#
-  SiteFlow Connect - Part A
+  SiteFlow Connect
   Site header and navigation.
 
   Included on every page, directly after partials/head.ejs.
 
-  Reads `currentUser`, which is set by the attachUser middleware in
+  Reads `currentUser`, set by the attachUser middleware in
   middleware/auth.js and exposed to every template via res.locals.
-  It is null when nobody is signed in, so the template can safely
-  check it with a simple if statement.
+  It is null when nobody is signed in.
 
   PART B: add your navigation links inside the signed-in branch below.
 %>
 <header class="site-header">
-  <div class="site-header__inner">
+  <div class="site-header__inner glass">
 
-    <%# Brand links to the dashboard when signed in, login page when not. %>
+    <%#
+      Brand mark - the "Skyline S" logo inline as SVG so it stays sharp at
+      any size and inherits the violet gradient live. Links to the dashboard
+      when signed in, the login page when not.
+    %>
     <a class="site-header__brand" href="<%= currentUser ? '/clients' : '/auth/login' %>">
-      <span></span>SiteFlow Connect
+      <svg class="site-header__logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="headerLogoGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 26 L32 12 L52 26" fill="none"
+              stroke="url(#headerLogoGradient)" stroke-width="5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 44 L28 44 L28 30 L36 30 L36 44 L48 44" fill="none"
+              stroke="url(#headerLogoGradient)" stroke-width="5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="site-header__name">SiteFlow <span>Connect</span></span>
     </a>
 
     <nav class="site-header__nav">

@@ -1,105 +1,143 @@
+<%#
+  SiteFlow Connect
+  Client profile page.
+
+  Variables expected from the controller:
+    title       - page title string
+    clientData  - the full client object from MongoDB
+
+  FR-07: view a single client's full profile
+  FR-10: site notes append to history, never overwrite
+
+  NAMING: data variable is `clientData` (agreed with Ruan).
+  The "View projects" link is a Part B hook - leave it in place.
+%>
 <%- include('../partials/head', { title: title }) %>
-  <%- include('../partials/header') %>
+<%- include('../partials/header') %>
 
-    <main class="container">
+<main class="container">
 
-      <p class="breadcrumbs">
-        <a href="/clients">&larr; Back to client directory</a>
+  <p class="page-subtitle" style="margin-bottom:14px;">
+    <a href="/clients">&larr; Back to client directory</a>
+  </p>
+
+  <div class="page-head">
+    <div>
+      <h1 class="page-title"><%= clientData.companyName %></h1>
+      <p class="page-subtitle">Client profile and site note history.</p>
+    </div>
+
+    <div class="btn-row" style="margin-top:0;">
+      <%# Part B hook - projects workspace owned by Ruan. %>
+      <a href="/clients/<%= clientData._id %>/projects" class="btn btn--primary">
+        View projects
+      </a>
+      <a href="/clients/<%= clientData._id %>/edit" class="btn btn--secondary">Edit</a>
+    </div>
+  </div>
+
+  <div class="detail-cols">
+
+    <%# ---- Contact details ---- %>
+    <div class="panel">
+      <p class="section-heading" style="margin-top:0; border-top:none; padding-top:0;">
+        Contact details
       </p>
 
-      <div class="page-head">
+      <div class="detail-stack">
         <div>
-          <h1 class="page-title">
-            <%= clientData.companyName %>
-          </h1>
-          <p class="page-subtitle">Client profile and site note history.</p>
+          <p class="detail-label">Contact person</p>
+          <p class="detail-value"><%= clientData.contactPerson %></p>
         </div>
 
-        <div class="btn-row">
-          <a href="/clients/<%= clientData._id %>/projects" class="btn btn--primary">
-            View projects
-          </a>
-          <a href="/clients/<%= clientData._id %>/edit" class="btn btn--secondary">
-            Edit client
-          </a>
-
-          <form action="/clients/<%= clientData._id %>/delete" method="POST" style="display: inline;">
-            <button type="submit" class="btn btn--danger"
-              onclick="return confirm('Are you sure you want to delete this client?');">
-              Delete client
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <div class="grid grid--2col">
-
-        <!-- Primary Contact Information -->
-        <div class="panel">
-          <h2 class="panel-title">Contact details</h2>
-
-          <dl class="detail-list">
-            <dt>Contact person</dt>
-            <dd>
-              <%= clientData.contactPerson %>
-            </dd>
-
-            <dt>Email address</dt>
-            <dd>
-              <a href="mailto:<%= clientData.email %>">
-                <%= clientData.email %>
-              </a>
-            </dd>
-
-            <dt>Phone number</dt>
-            <dd>
-              <%= clientData.phone %>
-            </dd>
-
-            <dt>Physical address</dt>
-            <dd>
-              <%= clientData.physicalAddress || 'Not provided' %>
-            </dd>
-
-            <dt>Date added</dt>
-            <dd>
-              <%= new Date(clientData.createdAt).toLocaleDateString() %>
-            </dd>
-          </dl>
-        </div>
-
-        <!-- Site Note History & Add Form -->
-        <div class="panel">
-          <h2 class="panel-title">Site notes</h2>
-          <p class="form-hint" style="margin-bottom: 1rem;">
-            Notes are append-only to preserve history.
+        <div>
+          <p class="detail-label">Email address</p>
+          <p class="detail-value">
+            <a href="mailto:<%= clientData.email %>"><%= clientData.email %></a>
           </p>
-
-          <% if (clientData.siteNotes && clientData.siteNotes.length> 0) { %>
-            <ul class="notes-list" style="margin-bottom: 1.5rem;">
-              <% clientData.siteNotes.forEach(note=> { %>
-                <li class="note-item">
-                  <%= note %>
-                </li>
-                <% }) %>
-            </ul>
-            <% } else { %>
-              <p class="text-muted" style="margin-bottom: 1.5rem;">No site notes recorded yet.</p>
-              <% } %>
-
-                <form action="/clients/<%= clientData._id %>/notes" method="POST">
-                  <div class="form-group">
-                    <label class="form-label" for="note">Add new note</label>
-                    <textarea class="form-textarea" id="note" name="note" rows="3"
-                      placeholder="e.g. Site access granted via North Gate" required></textarea>
-                  </div>
-
-                  <button type="submit" class="btn btn--secondary">Add note</button>
-                </form>
         </div>
 
+        <div>
+          <p class="detail-label">Phone number</p>
+          <p class="detail-value"><%= clientData.phone %></p>
+        </div>
+
+        <div>
+          <p class="detail-label">Physical address</p>
+          <p class="detail-value">
+            <%= clientData.physicalAddress ? clientData.physicalAddress : 'Not provided' %>
+          </p>
+        </div>
+
+        <div>
+          <p class="detail-label">Client since</p>
+          <p class="detail-value">
+            <%= new Date(clientData.createdAt).toLocaleDateString('en-ZA', {
+                  year: 'numeric', month: 'short', day: 'numeric'
+                }) %>
+          </p>
+        </div>
       </div>
+    </div>
 
-    </main>
+    <%# ---- Site notes ---- %>
+    <div class="panel">
+      <p class="section-heading" style="margin-top:0; border-top:none; padding-top:0;">
+        Site notes (<%= clientData.siteNotes.length %>)
+      </p>
+      <p class="form-hint" style="margin-bottom:14px;">
+        Notes are append-only to preserve history.
+      </p>
 
-    <%- include('../partials/footer') %>
+      <% if (clientData.siteNotes && clientData.siteNotes.length > 0) { %>
+        <ul class="note-list">
+          <% clientData.siteNotes.forEach(function (note) { %>
+            <li class="note-list__item"><%= note %></li>
+          <% }); %>
+        </ul>
+      <% } else { %>
+        <p class="table__muted">No site notes recorded yet.</p>
+      <% } %>
+
+      <p class="section-heading">Add a note</p>
+
+      <form action="/clients/<%= clientData._id %>/notes" method="POST">
+        <div class="form-group">
+          <label class="form-label" for="note">New site note</label>
+          <textarea
+            class="form-textarea"
+            id="note"
+            name="note"
+            placeholder="Gate code changed monthly"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Add note</button>
+      </form>
+    </div>
+
+  </div>
+
+  <%#
+    ---- Danger zone ----
+    Separated and styled in red so delete cannot be clicked by accident.
+    POST to a dedicated endpoint - a GET delete could be triggered by any
+    page embedding the URL.
+  %>
+  <div class="panel" style="margin-top:22px; border-color: rgba(248,113,113,0.25);">
+    <p class="detail-label" style="color: var(--danger);">Danger zone</p>
+    <p class="table__muted" style="margin-bottom:16px;">
+      Deleting a client permanently removes this record and its note history.
+    </p>
+
+    <form action="/clients/<%= clientData._id %>/delete"
+          method="POST"
+          onsubmit="return confirm('Delete <%= clientData.companyName %>? This cannot be undone.');">
+      <button type="submit" class="btn btn--danger">Delete client</button>
+    </form>
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

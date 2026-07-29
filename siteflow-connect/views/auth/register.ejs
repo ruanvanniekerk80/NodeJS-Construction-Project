@@ -1,5 +1,5 @@
 <%#
-  SiteFlow Connect - Part A
+  SiteFlow Connect
   Account registration page.
 
   Rendered by authController.getRegister and re-rendered by postRegister
@@ -35,6 +35,7 @@
           id="email"
           name="email"
           value="<%= formData.email || '' %>"
+          placeholder="you@company.co.za"
           required
           autocomplete="email"
           autofocus
@@ -53,9 +54,9 @@
           autocomplete="new-password"
         >
         <%#
-          This minlength attribute is a convenience only. The real check
-          happens server-side in authController.postRegister, because any
-          browser-side rule can be bypassed by posting directly.
+          minlength here is a convenience only. The real check happens
+          server-side in authController.postRegister, because any browser
+          rule can be bypassed by posting directly.
         %>
         <span class="form-hint">Minimum 8 characters.</span>
       </div>

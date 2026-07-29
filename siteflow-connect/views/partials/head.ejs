@@ -1,15 +1,11 @@
 <%#
-  SiteFlow Connect - Part A
+  SiteFlow Connect
   Document head partial.
 
   Included at the top of every page. Opens the html and body tags, which are
   closed by partials/footer.ejs.
 
   Expects a `title` variable, passed in by the controller's render call.
-
-  PART B: include this at the top of your views using the standard EJS
-  include syntax, passing a title. See views/auth/login.ejs line 14 for a
-  working example to copy.
 
   NOTE: never place an EJS tag inside an EJS comment. The parser cannot
   nest tags and will fail to compile the whole file.
@@ -18,10 +14,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <%# Falls back to a default if a controller forgets to pass a title. %>
   <title><%= typeof title !== 'undefined' ? title : 'SiteFlow Connect' %> | SiteFlow Connect</title>
+
+  <%# ---- Progressive Web App ----
+      Lets the app be installed to a home screen on phone, tablet, and
+      desktop, opening full-screen without browser chrome. %>
+  <link rel="manifest" href="/manifest.json">
+
+  <%# Tints the mobile browser and status bar to match the app background. %>
+  <meta name="theme-color" content="#0a0a12">
+
+  <%# iOS-specific: Apple ignores the manifest, so these tags give iPhone
+      and iPad the home-screen icon and full-screen standalone behaviour. %>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SiteFlow">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+  <%# Browser tab icon - the standalone logo mark from /public/img. %>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+
+  <%#
+    Inter font from Google Fonts. Preconnect first so the browser opens the
+    connection early, then load the weights the design uses (400-700).
+  %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <%# Served from /public by the express.static middleware in index.js. %>
   <link rel="stylesheet" href="/css/style.css">

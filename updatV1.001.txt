@@ -1,0 +1,80 @@
+V1.00 done
+
+
+V1.001 UPCOMING
+Notes:
+Arno
+FRONT END DO OVER
+-> LAYOUT FOR PAGE (LOGBOOK, GENEREAL PAGES SPACING, PROJECTS PAGE)
+Research about database
+
+Ruan
+Project edit btn 
+Equipment back-end plus pages
+
+| Gum Boot Size | Quantity (Pairs) |
+| ------------- | ---------------: |
+| Size 5        |                8 |
+| Size 6        |               15 |
+| Size 7        |               22 |
+| Size 8        |               18 |
+| Size 9        |               12 |
+| Size 10       |                6 |
+| Size 11       |                8 |
+| Equipment                  |  Quantity |
+| -------------------------- | --------: |
+| Hard Hats                  |        60 |
+| Safety Vests               |        60 |
+| Safety Goggles             |        55 |
+| Ear Protection             |        40 |
+| Work Gloves                | 120 pairs |
+| Steel-Toe Boots            |  45 pairs |
+| Gum Boots                  |  80 pairs |
+| High-Visibility Rain Suits |        20 |
+| Ladders (Extension)        |         8 |
+| Step Ladders               |         6 |
+| Wheelbarrows               |        10 |
+| Shovels                    |        25 |
+| Spades                     |        20 |
+| Picks                      |        12 |
+| Rakes                      |        10 |
+| Crowbars                   |        15 |
+| Sledge Hammers             |        10 |
+| Claw Hammers               |        30 |
+| Rubber Mallets             |        10 |
+| Spirit Levels              |        15 |
+| Tape Measures              |        35 |
+| Chalk Lines                |        12 |
+| Bolt Cutters               |         6 |
+| Pipe Wrenches              |         8 |
+| Adjustable Spanners        |        20 |
+| Socket Sets                |         8 |
+| Screwdriver Sets           |        15 |
+| Pliers                     |        20 |
+| Utility Knives             |        25 |
+| Cordless Drills            |        15 |
+| Impact Drivers             |        12 |
+| Angle Grinders             |        10 |
+| Circular Saws              |         6 |
+| Reciprocating Saws         |         5 |
+| Hammer Drills              |         8 |
+| Rotary Hammers             |         4 |
+| Concrete Mixers            |         3 |
+| Plate Compactors           |         2 |
+| Jackhammers                |         4 |
+| Portable Generators        |         3 |
+| Water Pumps                |         2 |
+| Extension Leads            |        20 |
+| Welding Machines           |         3 |
+| Oxy-Acetylene Sets         |         2 |
+| Laser Levels               |         5 |
+| Total Stations             |         2 |
+| GPS Survey Units           |         2 |
+| Traffic Cones              |        80 |
+| Safety Barriers            |        40 |
+| Fire Extinguishers         |        15 |
+| First Aid Kits             |        10 |
+| Two-Way Radios             |        20 |
+| Tablets (Site Inspections) |         8 |
+| Laptops                    |         5 |
+

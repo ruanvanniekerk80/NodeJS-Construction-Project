@@ -1,13 +1,15 @@
 /**
- * SiteFlow Connect - Part A
- * Global stylesheet.
+ * SiteFlow Connect - Global stylesheet (v2 - glassmorphism)
  *
- * Design direction from specification Section 14: dark, modern, professional.
- * All colours are declared once as CSS custom properties below, so the whole
- * theme can be adjusted from a single place.
+ * Design direction: deep blue-violet base with a subtle gradient and glow,
+ * frosted translucent glass panels, a violet accent gradient, and tightened
+ * layouts that fill space rather than leaving it empty.
  *
- * PART B: import this same file in your views. Use the variables rather than
- * hardcoded hex values so both halves of the app stay visually consistent.
+ * All colours and effects are declared once as CSS custom properties below,
+ * so the whole theme adjusts from a single place.
+ *
+ * PART B: use these variables rather than hardcoded values so both halves
+ * of the app stay visually consistent.
  */
 
 /* ==================================================================
@@ -15,33 +17,45 @@
    ================================================================== */
 
 :root {
-  /* Surfaces */
-  --bg-base: #0f1117;      /* main application background */
-  --bg-panel: #1a1d27;     /* cards, forms, panels */
-  --bg-panel-hover: #222634;
-  --border: #2a2f3d;
+  /* Base surfaces - the app sits on a dark gradient, not a flat colour */
+  --bg-base: #0a0a12;
+  --bg-gradient-a: #0f0a1e;
+  --bg-gradient-b: #0a0e1c;
 
-  /* Accents */
-  --accent: #f5a623;       /* primary buttons, links, highlights */
-  --accent-hover: #ffb840;
-  --accent-soft: rgba(245, 166, 35, 0.12);
-  --steel: #3b82f6;        /* secondary actions, info states */
+  /* Glass - translucent white layered over the background.
+     backdrop-filter blurs whatever sits behind these panels. */
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-hover: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Accent - violet gradient. --accent is the flat fallback for text/icons;
+     --accent-grad is the gradient for buttons and highlights. */
+  --accent: #a78bfa;
+  --accent-strong: #7c3aed;
+  --accent-grad: linear-gradient(135deg, #a78bfa, #7c3aed);
+  --accent-soft: rgba(167, 139, 250, 0.14);
+  --accent-glow: rgba(124, 58, 237, 0.45);
 
   /* Status */
-  --success: #22c55e;
-  --warning: #eab308;
-  --danger: #ef4444;
-  --danger-hover: #f87171;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --danger-strong: #ef4444;
 
   /* Text */
-  --text: #f3f4f6;         /* body copy on dark backgrounds */
-  --text-muted: #9ca3af;   /* supporting copy */
+  --text: #f4f4fb;
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --text-faint: rgba(255, 255, 255, 0.4);
 
   /* Layout */
-  --radius: 10px;
-  --radius-sm: 6px;
-  --max-width: 1100px;
-  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --radius: 14px;
+  --radius-lg: 18px;
+  --radius-sm: 9px;
+  --max-width: 1080px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-accent: 0 4px 20px rgba(124, 58, 237, 0.35);
 }
 
 /* ==================================================================
@@ -57,9 +71,19 @@
 }
 
 body {
-  background: var(--bg-base);
+  /* Layered background:
+     - two radial glow blobs (fixed, so they stay put while content scrolls)
+     - a base diagonal gradient underneath
+     This is what fills the "empty space" and gives the glass something
+     to refract. */
+  background:
+    radial-gradient(600px circle at 12% 8%, var(--accent-glow), transparent 45%),
+    radial-gradient(700px circle at 88% 92%, rgba(79, 70, 229, 0.3), transparent 45%),
+    linear-gradient(160deg, var(--bg-gradient-a) 0%, var(--bg-gradient-b) 100%);
+  background-attachment: fixed;
+  background-color: var(--bg-base);
   color: var(--text);
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.55;
   min-height: 100vh;
@@ -68,11 +92,11 @@ body {
 a {
   color: var(--accent);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 a:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
+  color: #c4b5fd;
 }
 
 /* ==================================================================
@@ -82,66 +106,25 @@ a:hover {
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 32px 20px 64px;
+  padding: 32px 22px 72px;
 }
 
-/* Narrow container used by the login and register forms */
 .container--narrow {
-  max-width: 420px;
+  max-width: 440px;
 }
 
 /* ==================================================================
-   SITE HEADER
+   GLASS UTILITY
+   The core glassmorphism surface. Reused by panels, cards, nav, table.
    ================================================================== */
 
-.site-header {
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 20px;
-}
-
-.site-header__inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.site-header__brand {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: 0.3px;
-}
-
-.site-header__brand:hover {
-  text-decoration: none;
-  color: var(--accent);
-}
-
-/* The amber square mark before the brand name */
-.site-header__brand span {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  background: var(--accent);
-  border-radius: 2px;
-  margin-right: 9px;
-}
-
-.site-header__nav {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 0.92rem;
-}
-
-.site-header__user {
-  color: var(--text-muted);
-  font-size: 0.88rem;
+.glass {
+  background: var(--glass);
+  border: 0.5px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
 }
 
 /* ==================================================================
@@ -149,14 +132,15 @@ a:hover {
    ================================================================== */
 
 .page-title {
-  font-size: 1.7rem;
-  font-weight: 700;
-  margin-bottom: 6px;
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
 }
 
 .page-subtitle {
   color: var(--text-muted);
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   margin-bottom: 26px;
 }
 
@@ -166,19 +150,61 @@ a:hover {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 /* ==================================================================
-   PANELS AND CARDS
+   PANELS
    ================================================================== */
 
 .panel {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
+  background: var(--glass);
+  border: 0.5px solid var(--glass-border);
   border-radius: var(--radius);
-  padding: 26px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+/* ==================================================================
+   STAT CARDS - fill the dashboard so it does not feel empty
+   ================================================================== */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: var(--glass);
+  border: 0.5px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 16px 18px;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  background: var(--glass-hover);
+}
+
+.stat-card__label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin-bottom: 7px;
+}
+
+.stat-card__value {
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* ==================================================================
@@ -191,48 +217,52 @@ a:hover {
 
 .form-label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 7px;
+  margin-bottom: 8px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.05em;
 }
 
 .form-input,
 .form-textarea {
   width: 100%;
-  background: var(--bg-base);
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.5px solid var(--glass-border);
   border-radius: var(--radius-sm);
   color: var(--text);
   font-family: inherit;
   font-size: 0.97rem;
-  padding: 11px 13px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  padding: 12px 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-faint);
 }
 
 .form-input:focus,
 .form-textarea:focus {
   outline: none;
   border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.06);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .form-textarea {
   resize: vertical;
-  min-height: 90px;
+  min-height: 92px;
 }
 
-/* Small helper text under an input */
 .form-hint {
   display: block;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--text-faint);
   margin-top: 6px;
 }
 
-/* Two inputs side by side on wide screens, stacked on narrow ones */
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -245,40 +275,44 @@ a:hover {
 
 .btn {
   display: inline-block;
-  border: 1px solid transparent;
+  border: 0.5px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-family: inherit;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  padding: 10px 18px;
+  padding: 11px 20px;
   text-align: center;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, background 0.15s ease,
+    border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn:hover {
   text-decoration: none;
+  transform: translateY(-1px);
 }
 
 .btn--primary {
-  background: var(--accent);
-  color: #1a1200;
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: var(--shadow-accent);
 }
 
 .btn--primary:hover {
-  background: var(--accent-hover);
-  color: #1a1200;
+  color: #fff;
+  box-shadow: 0 6px 26px rgba(124, 58, 237, 0.5);
 }
 
 .btn--secondary {
-  background: transparent;
-  border-color: var(--border);
+  background: var(--glass);
+  border-color: var(--glass-border-strong);
   color: var(--text);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .btn--secondary:hover {
-  background: var(--bg-panel-hover);
-  border-color: var(--text-muted);
+  background: var(--glass-hover);
   color: var(--text);
 }
 
@@ -289,7 +323,8 @@ a:hover {
 }
 
 .btn--danger:hover {
-  background: var(--danger);
+  background: var(--danger-strong);
+  border-color: var(--danger-strong);
   color: #fff;
 }
 
@@ -299,11 +334,10 @@ a:hover {
 }
 
 .btn--sm {
-  font-size: 0.84rem;
-  padding: 7px 13px;
+  font-size: 0.83rem;
+  padding: 7px 14px;
 }
 
-/* Groups a row of buttons with consistent spacing */
 .btn-row {
   display: flex;
   gap: 10px;
@@ -319,56 +353,58 @@ a:hover {
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   margin-bottom: 20px;
-  padding: 12px 15px;
+  padding: 13px 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .alert--error {
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(248, 113, 113, 0.12);
+  border: 0.5px solid rgba(248, 113, 113, 0.4);
   color: #fca5a5;
 }
 
 .alert--success {
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  color: #86efac;
+  background: rgba(52, 211, 153, 0.12);
+  border: 0.5px solid rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
 }
 
 /* ==================================================================
-   CLIENT DIRECTORY TABLE
+   DIRECTORY TABLE (glass)
    ================================================================== */
 
-/* Wrapper allows the table to scroll sideways on tablet screens
-   rather than breaking the page layout. */
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
+  border: 0.5px solid var(--glass-border);
   border-radius: var(--radius);
-  background: var(--bg-panel);
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 620px;
+  min-width: 640px;
 }
 
 .table th {
-  background: var(--bg-base);
-  border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 0.78rem;
+  border-bottom: 0.5px solid var(--glass-border);
+  color: var(--text-faint);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.6px;
-  padding: 13px 16px;
+  letter-spacing: 0.06em;
+  padding: 14px 18px;
   text-align: left;
   text-transform: uppercase;
 }
 
 .table td {
-  border-bottom: 1px solid var(--border);
-  font-size: 0.93rem;
-  padding: 14px 16px;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.92rem;
+  padding: 15px 18px;
   vertical-align: middle;
 }
 
@@ -376,8 +412,12 @@ a:hover {
   border-bottom: none;
 }
 
+.table tbody tr {
+  transition: background 0.14s ease;
+}
+
 .table tbody tr:hover {
-  background: var(--bg-panel-hover);
+  background: var(--accent-soft);
 }
 
 .table__company {
@@ -390,20 +430,35 @@ a:hover {
   font-size: 0.87rem;
 }
 
+/* Small pill for the note count */
+.pill {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 9px;
+}
+
 /* ==================================================================
    EMPTY STATE
    ================================================================== */
 
 .empty-state {
-  background: var(--bg-panel);
-  border: 1px dashed var(--border);
+  background: var(--glass);
+  border: 0.5px dashed var(--glass-border-strong);
   border-radius: var(--radius);
-  padding: 56px 26px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 60px 28px;
   text-align: center;
 }
 
 .empty-state__title {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -411,11 +466,11 @@ a:hover {
 .empty-state__text {
   color: var(--text-muted);
   font-size: 0.92rem;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 /* ==================================================================
-   SITE NOTES (client detail page)
+   SITE NOTES + DETAIL
    ================================================================== */
 
 .note-list {
@@ -424,49 +479,48 @@ a:hover {
 }
 
 .note-list__item {
-  background: var(--bg-base);
+  background: rgba(255, 255, 255, 0.03);
+  border: 0.5px solid var(--glass-border);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius-sm);
   font-size: 0.92rem;
   margin-bottom: 10px;
-  padding: 12px 15px;
+  padding: 13px 16px;
 }
 
-/* Key/value pairs on the client profile */
 .detail-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 22px;
   margin-top: 4px;
 }
 
 .detail-label {
-  color: var(--text-muted);
-  font-size: 0.78rem;
+  color: var(--text-faint);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .detail-value {
-  font-size: 0.97rem;
+  font-size: 0.98rem;
 }
 
 .section-heading {
-  border-top: 1px solid var(--border);
-  font-size: 0.82rem;
+  border-top: 0.5px solid var(--glass-border);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.06em;
   margin-top: 28px;
   padding-top: 22px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-faint);
 }
 
 /* ==================================================================
-   RESPONSIVE - tablet and below
-   Non-functional requirement: must be operable on tablet screens.
+   RESPONSIVE
    ================================================================== */
 
 @media (max-width: 640px) {
@@ -475,15 +529,310 @@ a:hover {
   }
 
   .container {
-    padding: 22px 16px 48px;
+    padding: 22px 16px 52px;
   }
 
   .panel {
-    padding: 20px;
+    padding: 22px;
   }
 
   .page-head {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+
+/* ==================================================================
+   SITE HEADER (glass)
+   ================================================================== */
+
+.site-header {
+  padding: 16px 22px 0;
+}
+
+.site-header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text);
+}
+
+.site-header__brand:hover {
+  color: var(--text);
+}
+
+.site-header__logo {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.site-header__name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* The "Connect" half of the wordmark picks up the accent colour */
+.site-header__name span {
+  color: var(--accent);
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.9rem;
+}
+
+.site-header__nav a {
+  color: var(--text-muted);
+}
+
+.site-header__nav a:hover {
+  color: var(--text);
+}
+
+.site-header__user {
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+
+/* ==================================================================
+   CLIENT DETAIL - two-column layout
+   ================================================================== */
+
+.detail-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Vertical stack of key/value pairs inside the contact panel */
+.detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 760px) {
+  .detail-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==================================================================
+   PROJECT STATUS PILLS
+   Colour-coded so status is readable at a glance.
+   ================================================================== */
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 0.5px solid transparent;
+}
+
+/* Planning - violet (the app accent) */
+.status-pill--planning {
+  background: rgba(167, 139, 250, 0.14);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+/* In Progress - blue */
+.status-pill--progress {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+/* On Hold - amber */
+.status-pill--hold {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+/* Completed - green */
+.status-pill--completed {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+/* Fallback for any unrecognised status */
+.status-pill--neutral {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  border-color: var(--glass-border);
+}
+
+
+/* Wider container for data-table pages that need more horizontal room */
+.container--wide {
+  max-width: 1400px;
+}
+
+
+/* Dropdown options - dark background so they are readable */
+.form-input option,
+.form-textarea option {
+  background: #14121f;
+  color: var(--text);
+}
+
+
+/* ==================================================================
+   RESPONSIVE POLISH - phone to desktop
+   Layered breakpoints so the app adapts smoothly across every size.
+   ================================================================== */
+
+/* ---- Tablet / small laptop (up to 900px) ---- */
+@media (max-width: 900px) {
+  /* Wide tables stop trying to be extra-wide on mid screens */
+  .container--wide {
+    max-width: 100%;
+  }
+}
+
+/* ---- Header wraps cleanly on narrow screens ---- */
+@media (max-width: 620px) {
+  .site-header {
+    padding: 12px 14px 0;
+  }
+
+  .site-header__inner {
+    padding: 12px 16px;
+  }
+
+  /* Hide the email on phones - it eats the whole bar. The logo and
+     nav links stay; the signed-in user is still one tap from logout. */
+  .site-header__user {
+    display: none;
+  }
+
+  .site-header__nav {
+    gap: 14px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ---- Phone (up to 560px) ---- */
+@media (max-width: 560px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  /* Page heading and its action button stack instead of squeezing */
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* The primary action button goes full-width so it is easy to tap */
+  .page-head .btn--primary {
+    width: 100%;
+  }
+
+  /* Bigger tap targets - small buttons are hard to hit with a thumb */
+  .btn--sm {
+    padding: 9px 14px;
+    font-size: 0.87rem;
+  }
+
+  /* Button rows stack so nothing is cramped */
+  .btn-row {
+    flex-direction: column;
+  }
+
+  .btn-row .btn {
+    width: 100%;
+  }
+
+  /* Detail two-column layout collapses to one */
+  .detail-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================================
+   DATA TABLES ON PHONES - stack rows into cards
+   Below 560px, each table row becomes a labelled card instead of
+   forcing a sideways scroll. The data-label attribute on each cell
+   supplies the row heading.
+   ================================================================== */
+
+@media (max-width: 560px) {
+  .table-wrap {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .table {
+    min-width: 0;
+  }
+
+  /* Hide the header row - each cell will carry its own label */
+  .table thead {
+    display: none;
+  }
+
+  /* Each row becomes a glass card */
+  .table tr {
+    display: block;
+    background: var(--glass);
+    border: 0.5px solid var(--glass-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    margin-bottom: 12px;
+    padding: 6px 4px;
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.05);
+    padding: 11px 16px;
+    text-align: right;
+  }
+
+  .table tr td:last-child {
+    border-bottom: none;
+  }
+
+  /* The label pulled from data-label on each cell */
+  .table td::before {
+    content: attr(data-label);
+    color: var(--text-faint);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
   }
 }
