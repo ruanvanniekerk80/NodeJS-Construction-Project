@@ -1,12 +1,22 @@
 const mongoose = require('mongoose');
 
-const equipmentSchema = new mongoose.Schema(
+const equipmentHistorySchema = new mongoose.Schema(
   {
-    projectId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Project',
+    action: {
+      type: String,
+      enum: ['Deployed', 'Released', 'Created', 'Updated'],
       required: true,
     },
+    clientName: { type: String, default: '—' },
+    projectName: { type: String, default: '—' },
+    user: { type: String, default: 'System' },
+    timestamp: { type: Date, default: Date.now },
+  },
+  { _id: false }
+);
+
+const equipmentSchema = new mongoose.Schema(
+  {
     name: {
       type: String,
       required: [true, 'Equipment name/description is required'],
@@ -15,6 +25,7 @@ const equipmentSchema = new mongoose.Schema(
     assetTag: {
       type: String,
       required: [true, 'Asset tag or serial number is required'],
+      unique: true,
       trim: true,
       uppercase: true,
     },
@@ -25,13 +36,23 @@ const equipmentSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['Deployed', 'Available', 'Under Maintenance'],
-      default: 'Deployed',
+      enum: ['Available', 'Deployed', 'Under Maintenance'],
+      default: 'Available',
     },
-    assignedDate: {
-      type: Date,
-      default: Date.now,
+    projectId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Project',
+      default: null,
     },
+    clientId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Client',
+      default: null,
+    },
+    assignedDate: { type: Date, default: null },
+    assignedBy: { type: String, default: null },
+    // Historical audit trail of all movements
+    history: [equipmentHistorySchema],
   },
   { timestamps: true }
 );

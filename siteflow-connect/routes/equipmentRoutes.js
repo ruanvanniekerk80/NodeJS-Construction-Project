@@ -1,17 +1,13 @@
 const express = require('express');
-const router = express.Router({ mergeParams: true }); // mergeParams keeps :clientId and :projectId accessible
+// mergeParams: true ensures :clientId and :projectId from parent router are available
+const router = express.Router({ mergeParams: true });
 const equipmentController = require('../controllers/equipmentController');
 
-// List equipment on site
+// Site-specific project equipment routes
 router.get('/', equipmentController.getEquipmentByProject);
-
-// Render add/allocate form
-router.get('/new', equipmentController.renderNewEquipmentForm);
-
-// Handle allocation POST
-router.post('/', equipmentController.createEquipment);
-
-// Remove/Return equipment
-router.post('/:equipmentId/delete', equipmentController.deleteEquipment);
+router.get('/allocate', equipmentController.renderAllocateForm);
+router.post('/allocate', equipmentController.allocateEquipmentToProject);
+router.post('/:equipmentId/release', equipmentController.releaseEquipmentFromProject);
+router.post('/:equipmentId/delete', equipmentController.releaseEquipmentFromProject);
 
 module.exports = router;

@@ -1,0 +1,54 @@
+<%- include('../partials/head', { title: title }) %>
+  <%- include('../partials/header') %>
+
+    <main class="container container--narrow">
+      <p class="breadcrumbs">
+        <a href="/equipment">&larr; Back to Equipment Inventory</a>
+      </p>
+      <h1 class="page-title">Register New Equipment</h1>
+      <p class="page-subtitle">Add a new asset to company inventory</p>
+
+      <% if (error) { %>
+        <div class="alert alert--error">
+          <%= error %>
+        </div>
+        <% } %>
+
+          <form action="/equipment" method="POST" class="panel">
+            <div class="form-group">
+              <label for="name" class="form-label">Item Description / Name *</label>
+              <input type="text" id="name" name="name" required
+                placeholder="e.g. CAT 320 Excavator or Bosch Hammer Drill" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="assetTag" class="form-label">Asset Tag / Serial Number *</label>
+              <input type="text" id="assetTag" name="assetTag" required placeholder="e.g. CAT-EXC-001"
+                class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="category" class="form-label">Category</label>
+              <select id="category" name="category" class="form-input">
+                <option value="Heavy Machinery">Heavy Machinery</option>
+                <option value="Power Tools">Power Tools</option>
+                <option value="Generators & Power">Generators & Power</option>
+                <option value="Scaffolding & Rigging">Scaffolding & Rigging</option>
+                <option value="Safety Gear">Safety Gear</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="status" class="form-label">Initial Status</label>
+              <select id="status" name="status" class="form-input">
+                <option value="Available">Available</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">Add to Master Inventory</button>
+          </form>
+    </main>
+
+    <%- include('../partials/footer') %>

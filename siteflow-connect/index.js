@@ -11,11 +11,12 @@ const connectDB = require('./config/db');
 // Soft auth check - populates res.locals.currentUser for the templates
 const { attachUser } = require('./middleware/auth');
 
-// Route modules
+// Route modules & Controllers
 const authRoutes = require('./routes/authRoutes');
 const clientRoutes = require('./routes/clientRoutes');
 const projectRoutes = require('./routes/projectRoutes');
 const equipmentRoutes = require('./routes/equipmentRoutes');
+const globalEquipmentRoutes = require('./routes/globalEquipmentRoutes');
 const attendanceRoutes = require('./routes/attendanceRoutes');
 
 const app = express();
@@ -70,6 +71,9 @@ app.use('/auth', authRoutes);
 
 // Client directory and CRUD
 app.use('/clients', clientRoutes);
+
+// Master Equipment Inventory (Global)
+app.use('/equipment', globalEquipmentRoutes);
 
 // PART B: Mount project, equipment & logbook routes
 app.use('/clients/:clientId/projects', projectRoutes);

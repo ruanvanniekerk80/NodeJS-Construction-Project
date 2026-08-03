@@ -1,0 +1,48 @@
+<%- include('../partials/head', { title: title }) %>
+  <%- include('../partials/header') %>
+
+    <main class="container container--narrow">
+      <p class="breadcrumbs">
+        <a href="/clients/<%= clientData._id %>/projects/<%= projectData._id %>/equipment">&larr; Cancel and return to
+          project site</a>
+      </p>
+      <h1 class="page-title">Book Equipment to Site</h1>
+      <p class="page-subtitle">Site: <strong>
+          <%= projectData.projectName %>
+        </strong></p>
+
+      <% if (error) { %>
+        <div class="alert alert--error">
+          <%= error %>
+        </div>
+        <% } %>
+
+          <form action="/clients/<%= clientData._id %>/projects/<%= projectData._id %>/equipment/allocate" method="POST"
+            class="panel">
+            <div class="form-group">
+              <label for="equipmentId" class="form-label">Select Available Asset *</label>
+              <% if (availableEquipment.length===0) { %>
+                <p class="form-hint" style="color: var(--warning); font-size: 0.9rem;">
+                  No equipment is currently available in the master inventory. Register new gear under <a
+                    href="/equipment/new">Master Equipment Inventory</a> first.
+                </p>
+                <% } else { %>
+                  <select id="equipmentId" name="equipmentId" required class="form-input">
+                    <option value="" disabled selected>-- Choose Available Equipment --</option>
+                    <% availableEquipment.forEach(item=> { %>
+                      <option value="<%= item._id %>">
+                        [<%= item.assetTag %>] <%= item.name %>
+                      </option>
+                      <% }) %>
+                  </select>
+                  <% } %>
+            </div>
+
+            <% if (availableEquipment.length> 0) { %>
+              <button type="submit" class="btn btn--primary btn--full" style="margin-top: 14px;">Confirm Allocation to
+                Site</button>
+              <% } %>
+          </form>
+    </main>
+
+    <%- include('../partials/footer') %>

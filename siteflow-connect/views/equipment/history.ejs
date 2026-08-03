@@ -1,0 +1,113 @@
+<%- include('../partials/head', { title: title }) %>
+  <%- include('../partials/header') %>
+
+    <main class="container container--wide">
+      <div class="page-head">
+        <div>
+          <p class="breadcrumbs">
+            <a href="/equipment">&larr; Back to Master Inventory</a>
+          </p>
+          <h1 class="page-title">
+            <%= item.name %> — Booking & Audit History
+          </h1>
+          <p class="page-subtitle">Asset Tag: <strong>
+              <%= item.assetTag %>
+            </strong> | Category: <strong>
+              <%= item.category %>
+            </strong></p>
+        </div>
+
+        <div>
+          <a href="/equipment/<%= item._id %>/edit" class="btn btn--secondary">Edit Details</a>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom: 24px;">
+        <h3 class="section-heading" style="margin-top: 0; padding-top: 0;">Current Status</h3>
+        <div class="detail-grid">
+          <div>
+            <div class="detail-label">Status</div>
+            <div class="detail-value">
+              <span
+                class="status-pill <%= item.status === 'Deployed' ? 'status-pill--hold' : 'status-pill--completed' %>">
+                <%= item.status %>
+              </span>
+            </div>
+          </div>
+          <div>
+            <div class="detail-label">Current Client / Project</div>
+            <div class="detail-value">
+              <% if (item.status==='Deployed' && item.clientId && item.projectId) { %>
+                <strong>
+                  <%= item.clientId.companyName %>
+                </strong> &rarr; <%= item.projectId.projectName %>
+                  <% } else { %>
+                    <span style="color: var(--text-faint);">In Storage</span>
+                    <% } %>
+            </div>
+          </div>
+          <div>
+            <div class="detail-label">Booked Out By</div>
+            <div class="detail-value">
+              <%= item.assignedBy || '—' %>
+            </div>
+          </div>
+          <div>
+            <div class="detail-label">Assigned Date</div>
+            <div class="detail-value">
+              <%= item.assignedDate ? new Date(item.assignedDate).toLocaleString() : '—' %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="page-title" style="font-size: 1.35rem; margin-bottom: 12px;">Full Movement Log</h2>
+
+      <% if (!item.history || item.history.length===0) { %>
+        <div class="empty-state">
+          <p class="empty-state__text">No historical events recorded for this asset yet.</p>
+        </div>
+        <% } else { %>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Action</th>
+                  <th>Client</th>
+                  <th>Project Site</th>
+                  <th>Logged By User</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% item.history.slice().reverse().forEach(log=> { %>
+                  <tr>
+                    <td data-label="Timestamp" class="table__muted">
+                      <%= new Date(log.timestamp).toLocaleString() %>
+                    </td>
+                    <td data-label="Action">
+                      <% let pillClass='status-pill--completed' ; if (log.action==='Deployed' )
+                        pillClass='status-pill--hold' ; else if (log.action==='Released' )
+                        pillClass='status-pill--planning' ; %>
+                        <span class="status-pill <%= pillClass %>">
+                          <%= log.action %>
+                        </span>
+                    </td>
+                    <td data-label="Client" class="table__company">
+                      <%= log.clientName %>
+                    </td>
+                    <td data-label="Project Site" class="table__muted">
+                      <%= log.projectName %>
+                    </td>
+                    <td data-label="Logged By" class="table__muted">
+                      <%= log.user %>
+                    </td>
+                  </tr>
+                  <% }) %>
+              </tbody>
+            </table>
+          </div>
+          <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>

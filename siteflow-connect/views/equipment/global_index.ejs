@@ -1,0 +1,87 @@
+<%- include('../partials/head', { title: title }) %>
+  <%- include('../partials/header') %>
+
+    <main class="container container--wide">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Master Equipment Inventory</h1>
+          <p class="page-subtitle">Central tracking for all company machinery, power tools, and gear</p>
+        </div>
+
+        <div class="btn-row">
+          <a href="/equipment/new" class="btn btn--primary">
+            + Register New Item
+          </a>
+        </div>
+      </div>
+
+      <% if (equipmentList.length===0) { %>
+        <div class="empty-state">
+          <h3 class="empty-state__title">No equipment registered in company inventory</h3>
+          <p class="empty-state__text">Add items here so site managers can book them out to active project sites.</p>
+          <a href="/equipment/new" class="btn btn--secondary">
+            Register First Item
+          </a>
+        </div>
+        <% } else { %>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Asset Tag</th>
+                  <th>Description (Click for Logs)</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Current Allocation</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% equipmentList.forEach(item=> { %>
+                  <tr>
+                    <td data-label="Asset Tag" class="table__company"><strong>
+                        <%= item.assetTag %>
+                      </strong></td>
+                    <td data-label="Description">
+                      <a href="/equipment/<%= item._id %>/history" style="color: var(--accent); font-weight: 600;"
+                        title="Click to view full booking history and edit details">
+                        <%= item.name %> 📋
+                      </a>
+                    </td>
+                    <td data-label="Category" class="table__muted">
+                      <%= item.category %>
+                    </td>
+                    <td data-label="Status">
+                      <% let statusClass='status-pill--completed' ; if (item.status==='Deployed' )
+                        statusClass='status-pill--hold' ; else if (item.status==='Under Maintenance' )
+                        statusClass='status-pill--planning' ; %>
+                        <span class="status-pill <%= statusClass %>">
+                          <%= item.status %>
+                        </span>
+                    </td>
+                    <td data-label="Current Allocation" class="table__muted">
+                      <% if (item.status==='Deployed' && item.clientId && item.projectId) { %>
+                        <strong>
+                          <%= item.clientId.companyName %>
+                        </strong> &rarr; <%= item.projectId.projectName %>
+                          <% } else { %>
+                            <span style="color: var(--text-faint);">In Storage / Available</span>
+                            <% } %>
+                    </td>
+                    <td data-label="Action" style="text-align: right;">
+                      <form action="/equipment/<%= item._id %>/delete" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn--danger btn--sm"
+                          onclick="return confirm('Permanently delete this item from inventory?');">
+                          Delete
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                  <% }) %>
+              </tbody>
+            </table>
+          </div>
+          <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
